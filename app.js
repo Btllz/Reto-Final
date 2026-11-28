@@ -212,7 +212,6 @@ app.delete('/material/delete/:id', verificarToken, esAdmin, async(req, res) => {
   }
 });
 
-
 if (require.main === module) {
   mongoose.connect(DB)
   .then(() => console.log('conectado a la base de datos'))
