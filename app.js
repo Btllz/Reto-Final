@@ -11,7 +11,7 @@ const bcryptjs = require('bcryptjs');
 const {consultarCompuesto} = require('./pubchem');
 
 app.use(express.json());
-const dist = path.join(__dirname, 'client', 'public');
+const dist = path.join(__dirname, 'client', 'dist');
 app.use(express.static(dist));
 
 const usuarioSchema = new mongoose.Schema ({
