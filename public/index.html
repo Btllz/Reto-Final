@@ -137,7 +137,8 @@ async function verMat() {
     datos.materiales.forEach(p => {
         const strDate = new Date(p.fechaCad);
         const li = document.createElement('li');
-        li.textContent = `${p.nombre} | lote: ${p.lote} | Disponibles: ${p.cantidadDisp} | Fecha de Caducidad: ${strDate.toLocaleDateString('en-GB', { timeZone: 'UTC' })}`;
+        li.textContent = `${p.nombre} | lote: ${p.lote} | Disponibles: ${p.cantidadDisp} | 
+        Fecha de Caducidad: ${strDate.toLocaleDateString('en-GB', { timeZone: 'UTC' })}`;
 
         const btnSalida = document.createElement('button');
         btnSalida.textContent = 'Salida';

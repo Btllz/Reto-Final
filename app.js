@@ -155,7 +155,6 @@ app.get('/material/info/:id', verificarToken, async(req, res) => {
 });
 
 
-
 //------------------------------salida
 app.post('/material/salida/:id', verificarToken, async(req, res) => {
   try {
