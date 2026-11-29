@@ -1,16 +1,25 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext.js';
 
 export default function Layout() {
-    return (
-        <>
-            <nav>
-                <NavLink to="/materiales" end>Materiales</NavLink> {' '}
-                <NavLink to="/materiales/nuevo">Agergar</NavLink> {' '}
-                <NavLink to="/login">Cerrar Sesión</NavLink>
-            </nav>
-            <main>
-                <Outlet /> 
-            </main>
-        </>
-    );
+  const { esAdmin, logout } = useAuth();
+  const navigate = useNavigate();
+
+  function cerrarSesion() {
+    logout();
+    navigate('/login', { replace: true });
+  }
+
+  return (
+    <>
+      <nav>
+        <NavLink to="/materiales" end>Materiales</NavLink>{' '}
+        {esAdmin && <NavLink to="/materiales/nuevo">Agregar</NavLink>}{' '}
+        <button onClick={cerrarSesion}>Cerrar sesión</button>
+      </nav>
+      <main>
+        <Outlet />
+      </main>
+    </>
+  );
 }

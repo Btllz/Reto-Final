@@ -11,8 +11,8 @@ const bcryptjs = require('bcryptjs');
 const {consultarCompuesto} = require('./pubchem');
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public')));
-
+const dist = path.join(__dirname, 'client, public');
+app.use(express.static(dist));
 
 const usuarioSchema = new mongoose.Schema ({
   correo: {type: String, required: true, unique: true},
@@ -209,6 +209,10 @@ app.delete('/material/delete/:id', verificarToken, esAdmin, async(req, res) => {
     console.log(e);
     res.status(500).json({mensaje: 'Error en el servidor'});
   }
+});
+
+app.get('/{*splat}', (req, res) => {
+  res.sendFile(path.join(dist, 'index.html'));
 });
 
 if (require.main === module) {

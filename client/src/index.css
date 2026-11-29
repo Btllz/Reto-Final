@@ -1,1 +1,222 @@
-nav a.active { font-weight: bold; text-decoration: underline;}
+:root {
+  --fondo: #fdf4f4;
+  --tarjeta: #ffffff;
+  --texto: #2b1a1a;
+  --texto-suave: #7a5c5c;
+  --primario: #c8102e;
+  --primario-oscuro: #9f0d24;
+  --primario-claro: #fde8ea;
+  --oscuro: #1f1416;
+  --borde: #ecd5d8;
+  --radio: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+/* ---------- Menú (barra roja) ---------- */
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--primario);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+nav a {
+  color: #ffd9de;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radio);
+}
+
+nav a:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+nav a.active {
+  color: var(--primario);
+  background: #fff;
+  font-weight: 600;
+}
+
+/* Cerrar sesión: botón oscuro para distinguirse de la barra roja */
+nav button {
+  margin-left: auto;
+  background: var(--oscuro);
+  color: #fff;
+}
+
+nav button:hover:not(:disabled) {
+  background: #000;
+}
+
+/* ---------- Contenido ---------- */
+main,
+section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin: 0 0 1rem;
+  color: var(--primario-oscuro);
+}
+
+/* ---------- Formularios (login, registro, nuevo material) ---------- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 380px;
+  margin: 3rem auto;
+  padding: 1.75rem;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-top: 5px solid var(--primario);
+  border-radius: var(--radio);
+  box-shadow: 0 4px 14px rgba(200, 16, 46, 0.1);
+}
+
+form h1 {
+  text-align: center;
+}
+
+input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font-size: 1rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: #fff;
+}
+
+input:focus {
+  outline: 2px solid var(--primario);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+form a {
+  text-align: center;
+  color: var(--primario);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* ---------- Botones ---------- */
+button {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #fff;
+  background: var(--primario);
+  border: none;
+  border-radius: var(--radio);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+button:hover:not(:disabled) {
+  background: var(--primario-oscuro);
+}
+
+button:disabled {
+  background: #c9b8ba;
+  cursor: not-allowed;
+}
+
+/* Borrar (segundo botón de la fila): oscuro para diferenciarlo de Salida */
+li button:nth-of-type(2):not(:last-of-type) {
+  background: var(--oscuro);
+}
+
+li button:nth-of-type(2):not(:last-of-type):hover {
+  background: #000;
+}
+
+/* Ver información (último botón): contorno rojo */
+li button:last-of-type:not(:first-of-type) {
+  background: transparent;
+  color: var(--primario);
+  border: 1px solid var(--primario);
+}
+
+li button:last-of-type:not(:first-of-type):hover {
+  background: var(--primario-claro);
+}
+
+/* ---------- Mensajes de error ---------- */
+[role='alert'] {
+  margin: 0 0 0.75rem;
+  padding: 0.6rem 0.9rem;
+  color: #7f1020;
+  background: var(--primario-claro);
+  border: 1px solid #f5b5bd;
+  border-left: 4px solid var(--primario);
+  border-radius: var(--radio);
+  font-size: 0.9rem;
+}
+
+/* ---------- Lista de materiales ---------- */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--primario);
+  border-radius: var(--radio);
+}
+
+/* Información de PubChem, ocupa toda la fila */
+li div {
+  flex-basis: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+  background: var(--primario-claro);
+  border-radius: var(--radio);
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 600px) {
+  nav {
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+  }
+
+  main,
+  section {
+    padding: 1rem;
+  }
+
+  form {
+    margin: 1.5rem 1rem;
+  }
+}
